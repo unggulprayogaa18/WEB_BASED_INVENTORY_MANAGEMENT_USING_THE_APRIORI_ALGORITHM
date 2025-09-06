@@ -1,0 +1,12 @@
+# File-file yang tidak perlu di-deploy
+.DS_Store
+.env
+.git
+.gitignore
+node_modules/
+public/storage
+storage/
+vendor/
+
+# File konfigurasi lokal
+/phpunit.xml

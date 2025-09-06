@@ -1,0 +1,33 @@
+# Tentukan runtime PHP yang akan digunakan
+runtime: php82 # Sesuaikan dengan versi PHP Anda, misal: php81
+
+# Variabel Lingkungan (Pengganti .env)
+# PENTING: Untuk production, gunakan Secret Manager agar lebih aman!
+env_variables:
+  # Kunci Aplikasi Laravel, copy dari file .env Anda
+  APP_KEY: 'base64:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx='
+  APP_ENV: 'production'
+  APP_DEBUG: 'false'
+  APP_URL: 'https://URL-APP-ANDA-NANTI.appspot.com' # Ganti nanti setelah deploy
+
+  # Konfigurasi agar cache & view Laravel bisa ditulis di App Engine Standard
+  APP_STORAGE: '/tmp'
+  VIEW_COMPILED_PATH: '/tmp'
+  SESSION_DRIVER: 'cookie' # Gunakan cookie atau database, jangan file
+  CACHE_DRIVER: 'database' # atau redis, jangan file
+
+  # Konfigurasi Database (wajib pakai Cloud SQL)
+  DB_CONNECTION: 'mysql'
+  DB_SOCKET: '/cloudsql/NAMA_PROJECT:REGION:NAMA_INSTANS_SQL'
+  DB_HOST: '' # Kosongkan jika pakai DB_SOCKET
+  DB_DATABASE: 'nama_database_anda'
+  DB_USERNAME: 'user_database_anda'
+  DB_PASSWORD: 'password_database_anda'
+
+# Memberitahu App Engine cara melayani aplikasi Laravel
+entrypoint: serve public/index.php
+
+# Mengarahkan semua request ke file index.php utama Laravel
+handlers:
+  - url: /(.*)
+    script: auto
